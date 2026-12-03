@@ -141,7 +141,8 @@ export const academic: AcademicProfile = {
           "name": "Fuheng Zhao"
         },
         {
-          "name": "Chunwei Liu"
+          "name": "Chunwei Liu",
+          "role": "corresponding"
         }
       ],
       "year": 2026,
