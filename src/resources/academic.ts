@@ -92,6 +92,36 @@ export const academic: AcademicProfile = {
   ],
   "publications": [
     {
+      "id": "resq",
+      "title": "Realistic Performance-Aware Query Generation",
+      "authors": [
+        {
+          "name": "Zhengle Wang"
+        },
+        {
+          "name": "Hanxu Yan"
+        },
+        {
+          "name": "Yanfei Zhang"
+        },
+        {
+          "name": "Chunwei Liu",
+          "role": "corresponding"
+        }
+      ],
+      "year": 2026,
+      "venue": "Preprint",
+      "image": "/images/publications/resq.png",
+      "imageAlt": "ResQ builds query graphs from workload traces and tunes SQL predicates to match per-query performance targets.",
+      "tags": [
+        "Selected",
+        "Workload synthesis",
+        "Database benchmarking"
+      ],
+      "paper": "https://arxiv.org/abs/2602.02999v2",
+      "pdf": "https://arxiv.org/pdf/2602.02999v2"
+    },
+    {
       "id": "jevdb",
       "title": "Prune First, Decide Fast: Scalable Semantic Query Processing with JEVDB",
       "authors": [
@@ -169,36 +199,6 @@ export const academic: AcademicProfile = {
       "paper": "https://arxiv.org/abs/2603.16733",
       "pdf": "https://arxiv.org/pdf/2603.16733",
       "code": "https://github.com/IQuestLab/IQuest-Coder-V1"
-    },
-    {
-      "id": "resq",
-      "title": "Realistic Performance-Aware Query Generation",
-      "authors": [
-        {
-          "name": "Zhengle Wang"
-        },
-        {
-          "name": "Hanxu Yan"
-        },
-        {
-          "name": "Yanfei Zhang"
-        },
-        {
-          "name": "Chunwei Liu",
-          "role": "corresponding"
-        }
-      ],
-      "year": 2026,
-      "venue": "Preprint",
-      "image": "/images/publications/resq.png",
-      "imageAlt": "ResQ builds query graphs from workload traces and tunes SQL predicates to match per-query performance targets.",
-      "tags": [
-        "Selected",
-        "Workload synthesis",
-        "Database benchmarking"
-      ],
-      "paper": "https://arxiv.org/abs/2602.02999v2",
-      "pdf": "https://arxiv.org/pdf/2602.02999v2"
     },
     {
       "id": "quite",

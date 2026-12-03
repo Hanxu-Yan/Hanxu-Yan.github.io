@@ -35,7 +35,7 @@ The preview listens at http://127.0.0.1:3000. Set `PORT=3002` if the port is occ
 
 News, Internship, Awards, and Academic Service appear only when their corresponding arrays contain entries; navigation buttons appear with them. More links to Academic Service, matching the reference.
 
-A publication tagged `Selected` appears under both All and Selected. Clicking Selected again resets the filter to All, matching the reference. The list is ordered by arXiv submission date, newest first. IQuest-Coder-V1 is labeled Tech Report and has an empty author array at Hanxu Yan's request; empty author arrays omit the author row. There is no contact callout, separate Contact section, or expandable publication summary.
+A publication tagged `Selected` appears under both All and Selected. Clicking Selected again resets the filter to All, matching the reference. The list is ordered by arXiv submission date, newest first. ResQ uses its v2 submission date (December 2, 2026). IQuest-Coder-V1 is labeled Tech Report and has an empty author array at Hanxu Yan's request; empty author arrays omit the author row. There is no contact callout, separate Contact section, or expandable publication summary.
 
 Author links and contribution markers are optional. Do not assign contribution roles or publication venues without confirming them. The education dates, majors, and research internships were supplied by Hanxu Yan. Internship roles and collaborators follow Hanxu Yan's instructions; collaborator names link to their official homepages. Additional details, such as awards, project descriptions, and a CV, remain omitted until confirmed.
 
