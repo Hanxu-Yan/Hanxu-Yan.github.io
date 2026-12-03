@@ -171,6 +171,36 @@ export const academic: AcademicProfile = {
       "code": "https://github.com/IQuestLab/IQuest-Coder-V1"
     },
     {
+      "id": "resq",
+      "title": "Realistic Performance-Aware Query Generation",
+      "authors": [
+        {
+          "name": "Zhengle Wang"
+        },
+        {
+          "name": "Hanxu Yan"
+        },
+        {
+          "name": "Yanfei Zhang"
+        },
+        {
+          "name": "Chunwei Liu",
+          "role": "corresponding"
+        }
+      ],
+      "year": 2026,
+      "venue": "Preprint",
+      "image": "/images/publications/resq.png",
+      "imageAlt": "ResQ builds query graphs from workload traces and tunes SQL predicates to match per-query performance targets.",
+      "tags": [
+        "Selected",
+        "Workload synthesis",
+        "Database benchmarking"
+      ],
+      "paper": "https://arxiv.org/abs/2602.02999v2",
+      "pdf": "https://arxiv.org/pdf/2602.02999v2"
+    },
+    {
       "id": "quite",
       "image": "/images/publications/quite.png",
       "imageAlt": "QUITE: LLM agents rewriting SQL with database feedback",
