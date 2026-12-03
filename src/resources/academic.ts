@@ -122,6 +122,41 @@ export const academic: AcademicProfile = {
       "pdf": "https://arxiv.org/pdf/2602.02999v2"
     },
     {
+      "id": "unibays",
+      "title": "Prune First, Optimize Globally: Scalable Semantic Query Processing with UniBays",
+      "authors": [
+        {
+          "name": "Zhengle Wang"
+        },
+        {
+          "name": "Hanxu Yan"
+        },
+        {
+          "name": "Weizheng Wang"
+        },
+        {
+          "name": "Kyoungmin Kim"
+        },
+        {
+          "name": "Fuheng Zhao"
+        },
+        {
+          "name": "Chunwei Liu"
+        }
+      ],
+      "year": 2026,
+      "venue": "Preprint",
+      "image": "/images/publications/unibays.png",
+      "imageAlt": "UniBays reduces relational candidates, screens them with a reusable semantic index, and optimizes the remaining model calls.",
+      "tags": [
+        "Selected",
+        "Semantic databases",
+        "Query optimization"
+      ],
+      "paper": "https://arxiv.org/abs/2612.02918",
+      "pdf": "https://arxiv.org/pdf/2612.02918"
+    },
+    {
       "id": "jevdb",
       "title": "Prune First, Decide Fast: Scalable Semantic Query Processing with JEVDB",
       "authors": [
