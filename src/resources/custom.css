@@ -2,6 +2,7 @@
 @import "./reference/sections.css";
 @import "./reference/header.css";
 @import "./reference/publications.css";
+@import "./figure-viewer.css";
 @import "./reference/internship.css";
 
 /* Keyboard navigation and motion preferences. */

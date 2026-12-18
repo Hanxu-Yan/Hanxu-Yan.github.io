@@ -2,6 +2,7 @@ import Image from "next/image";
 import { FiFileText, FiGithub, FiGlobe } from "react-icons/fi";
 import { academic, type Publication } from "@/resources/academic";
 import { person } from "@/resources/content";
+import { FigureViewer } from "./FigureViewer";
 
 function VenueTag({ venue, year }: Pick<Publication, "venue" | "year">) {
   if (venue === "Preprint") return <span className="venue-tag wip">{venue}</span>;
@@ -39,7 +40,13 @@ export function Publications() {
   return (
     <section className="publications content-section" id="publications" aria-labelledby="publications-title">
       <div className="publications-select">
-        <h2 className="card-title" id="publications-title">Publications</h2>
+        <div>
+          <h2 className="card-title" id="publications-title">Publications</h2>
+          {(hasEqualAuthors || hasCorresponding) && <p className="publications-note">
+            {hasEqualAuthors && <span>* Equal contribution</span>}
+            {hasCorresponding && <span>† Corresponding author</span>}
+          </p>}
+        </div>
         {/* The native reset button and checkbox work before React hydrates. */}
         <form className="publication-filter" aria-label="Filter publications" autoComplete="off">
           <button type="reset" aria-controls="publication-list">All</button>
@@ -49,15 +56,12 @@ export function Publications() {
           </label>
         </form>
       </div>
-      {(hasEqualAuthors || hasCorresponding) && <p className="publications-note">
-        {hasEqualAuthors && <span>* Equal contribution</span>}
-        {hasCorresponding && <span>† Corresponding author</span>}
-      </p>}
       <div className="publications-list" id="publication-list" aria-live="polite">
         {papers.map((paper) => (
           <article className="publication-card" key={paper.id} id={paper.id} data-selected={isSelected(paper)}>
-            <a className="publication-image-link" href={paper.paper} target="_blank" rel="noopener noreferrer" aria-label={`Read ${paper.title}`}>
-              <Image src={paper.image} alt={paper.imageAlt} width={240} height={140} loading="lazy" className="publication-image" />
+            <a className="publication-image-link" href={paper.fullImage} target="_blank" rel="noopener noreferrer"
+              aria-haspopup="dialog" aria-label={`Enlarge figure for ${paper.title}`}>
+              <Image src={paper.image} alt={paper.imageAlt} width={288} height={168} loading="lazy" className="publication-image" />
             </a>
             <div className="publication-content">
               <div className="publication-venue">
@@ -84,6 +88,7 @@ export function Publications() {
           </article>
         ))}
       </div>
+      <FigureViewer />
     </section>
   );
 }

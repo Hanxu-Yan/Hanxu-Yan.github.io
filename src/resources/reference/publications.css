@@ -7,6 +7,11 @@
   gap: .5rem 1rem;
 }
 
+.publications-select {
+  align-items: flex-end;
+  margin-bottom: .875rem;
+}
+
 .publication-filter {
   display: flex;
   padding: 3px;
@@ -38,7 +43,7 @@
 .publications:has(.publication-filter :checked) .publication-card[data-selected="false"] { display: none; }
 
 .publications-note {
-  margin-block: .35rem 1rem;
+  margin-top: .35rem;
   display: flex;
   gap: 1rem;
   flex-wrap: wrap;
@@ -48,15 +53,16 @@
 
 .publication-card {
   display: grid;
-  grid-template-columns: clamp(12rem, 22vw, 15rem) minmax(0, 1fr);
-  gap: 1.75rem;
+  grid-template-columns: clamp(13rem, 26vw, 18rem) minmax(0, 1fr);
+  gap: 1.5rem;
   align-items: center;
   padding-block: 1.35rem;
   border-top: 1px solid var(--line);
 }
 
 .publication-image-link {
-  padding: .5rem;
+  padding: .25rem;
+  cursor: zoom-in;
   border: 1px solid var(--line);
   border-radius: .55rem;
   transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
@@ -75,7 +81,7 @@
   .publication-image-link:hover { transform: translateY(-2px); }
 }
 
-.publication-image { width: 100%; height: auto; aspect-ratio: 1.85; object-fit: contain; }
+.publication-image { width: 100%; height: auto; aspect-ratio: 1.7; object-fit: contain; }
 
 .publication-venue { display: flex; align-items: center; gap: .75rem; }
 .venue-tag { padding: .08rem .55rem; line-height: 1.65; font-size: .8rem; font-weight: 600; border-radius: .28rem; }
@@ -106,8 +112,7 @@
 
 @media (max-width: 44rem) {
   .publication-card { grid-template-columns: 1fr; gap: 1.1rem; padding-block: 1.6rem; }
-  .publication-image-link { width: min(100%, 25rem); justify-self: center; }
-  .publication-image { aspect-ratio: 2.1; }
+  .publication-image-link { width: min(100%, 30rem); justify-self: center; padding: .125rem; }
   .publication-title { font-size: 1.3rem; }
   .publication-details { flex-direction: column; align-items: flex-start; }
   .publication-tags { column-gap: .75rem; }

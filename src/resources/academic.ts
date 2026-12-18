@@ -11,6 +11,7 @@ export type Publication = {
   year: number;
   venue: string;
   image: string;
+  fullImage: string;
   imageAlt: string;
   tags: string[];
   paper: string;
@@ -116,6 +117,7 @@ export const academic: AcademicProfile = {
       "year": 2026,
       "venue": "Preprint",
       "image": "/images/thumbs/unibays.webp",
+      "fullImage": "/images/publications/unibays.png",
       "imageAlt": "UniBays reduces relational candidates, screens them with a reusable semantic index, and optimizes the remaining model calls.",
       "tags": [
         "Selected",
@@ -146,6 +148,7 @@ export const academic: AcademicProfile = {
       "year": 2026,
       "venue": "Preprint",
       "image": "/images/thumbs/resq.webp",
+      "fullImage": "/images/publications/resq.png",
       "imageAlt": "ResQ builds query graphs from workload traces and tunes SQL predicates to match per-query performance targets.",
       "tags": [
         "Selected",
@@ -176,6 +179,7 @@ export const academic: AcademicProfile = {
       "year": 2026,
       "venue": "Tech Report",
       "image": "/images/thumbs/jevdb.webp",
+      "fullImage": "/images/publications/jevdb.png",
       "imageAlt": "JEVDB architecture: semantic query compilation, candidate pruning, and tiered execution",
       "tags": [
         "Semantic databases",
@@ -209,6 +213,7 @@ export const academic: AcademicProfile = {
       "year": 2027,
       "venue": "ICLR",
       "image": "/images/thumbs/radar.webp",
+      "fullImage": "/images/publications/radar.png",
       "imageAlt": "RADAR workflow: source maps, query-aware exploration, and auditable execution",
       "tags": [
         "Selected",
@@ -225,6 +230,7 @@ export const academic: AcademicProfile = {
       "year": 2026,
       "venue": "Tech Report",
       "image": "/images/thumbs/iquest-coder.webp",
+      "fullImage": "/images/publications/iquest-coder.png",
       "imageAlt": "IQuest-Coder-V1 performance across coding and tool-use benchmarks",
       "tags": [
         "Code LLMs"
@@ -236,6 +242,7 @@ export const academic: AcademicProfile = {
     {
       "id": "quite",
       "image": "/images/thumbs/quite.webp",
+      "fullImage": "/images/publications/quite.png",
       "imageAlt": "QUITE: LLM agents rewriting SQL with database feedback",
       "tags": [
         "Selected",

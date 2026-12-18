@@ -43,7 +43,7 @@ Author links and contribution markers are optional. Do not assign contribution r
 
 Keep full-resolution originals in `public/images/`. The homepage uses smaller WebP files in `public/images/thumbs/`. These are checked in, so building and deploying require no image conversion tools.
 
-When replacing a photo or adding a paper figure, save the original JPG photo or PNG figure under its original name or in `public/images/publications/`. Run `sh scripts/thumbnails.sh` with `cwebp` installed. Reference the generated `/images/thumbs/<name>.webp` in the profile or publication data and include it in the commit.
+When replacing a photo or adding a paper figure, save the original JPG photo or PNG figure under its original name or in `public/images/publications/`. Run `sh scripts/thumbnails.sh` with `cwebp` installed. Use `/images/thumbs/<name>.webp` for `image` and `/images/publications/<name>.png` for `fullImage` in the publication data. Commit both files. The list loads only thumbnails. Selecting a figure opens the original in a zoomable viewer or directly in a new tab if JavaScript is unavailable.
 
 ## GitHub Pages
 
