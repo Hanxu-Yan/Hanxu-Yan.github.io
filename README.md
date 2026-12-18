@@ -2,7 +2,7 @@
 
 English academic homepage at https://hanxu-yan.github.io.
 
-The layout, navigation, publication filters, responsive menu, and section styles are adapted directly from [Chujie Gao's source repository](https://github.com/Flossiee/Flossiee.github.io/tree/ceea158c3e75294db72c6eae2cfaf16af98419ef). Her personal biography, publications, and experience are not included.
+The original layout, navigation, publication filters, responsive menu, and section styles were adapted from [Chujie Gao's source repository](https://github.com/Flossiee/Flossiee.github.io/tree/ceea158c3e75294db72c6eae2cfaf16af98419ef). Her personal biography, publications, and experience are not included.
 
 ## Local development
 
@@ -29,15 +29,21 @@ The preview listens at http://127.0.0.1:3000. Set `PORT=3002` if the port is occ
 - `public/images/hanxu-photo.jpg`: profile photograph supplied by Hanxu Yan.
 - `public/images/hanxu-avatar.jpg`: original GitHub cat avatar, used to create `public/icon.png` for the browser favicon.
 - `src/resources/reference/`: CSS adapted from the reference repository.
-- `src/resources/custom.css`: semantic HTML, local font, and accessibility adjustments.
+- `src/resources/custom.css`: imports for each section, keyboard focus, skip link, and reduced motion.
 - `src/components/Publications.tsx`: publication rendering and All / Selected filtering.
-- `src/components/Header.tsx`: navigation and animated mobile menu.
+- `src/components/Header.tsx`, `src/components/Navigation.tsx`, and `src/components/MobileMenu.tsx`: section links, active section tracking, and a collapsible mobile menu.
 
-News, Internship, Awards, and Academic Service appear only when their corresponding arrays contain entries; navigation buttons appear with them. More links to Academic Service, matching the reference.
+News, Internship, Awards, and Academic Service appear only when their corresponding arrays contain entries; navigation links appear with them. More links to Academic Service, matching the reference.
 
-A publication tagged `Selected` appears under both All and Selected. Clicking Selected again resets the filter to All, matching the reference. The list is ordered by arXiv submission date, newest first. ResQ uses its v2 submission date (December 2, 2026). IQuest-Coder-V1 is labeled Tech Report and has an empty author array at Hanxu Yan's request; empty author arrays omit the author row. There is no contact callout, separate Contact section, or expandable publication summary.
+Publications tagged `Selected` appear under both All and Selected. Technical reports always appear only under All. The checkbox and reset button use CSS to filter immediately, even before JavaScript loads. Clicking Selected again shows all publications. The list is ordered by arXiv submission date, newest first. ResQ uses its v2 submission date (December 2, 2026). IQuest-Coder-V1 is labeled Tech Report and has an empty author array at Hanxu Yan's request; empty author arrays omit the author row. There is no contact callout, separate Contact section, or expandable publication summary.
 
 Author links and contribution markers are optional. Do not assign contribution roles or publication venues without confirming them. The education dates, majors, and research internships were supplied by Hanxu Yan. Internship roles and collaborators follow Hanxu Yan's instructions; collaborator names link to their official homepages. Additional details, such as awards, project descriptions, and a CV, remain omitted until confirmed.
+
+## Web images
+
+Keep full-resolution originals in `public/images/`. The homepage uses smaller WebP files in `public/images/thumbs/`. These are checked in, so building and deploying require no image conversion tools.
+
+When replacing a photo or adding a paper figure, save the original JPG photo or PNG figure under its original name or in `public/images/publications/`. Run `sh scripts/thumbnails.sh` with `cwebp` installed. Reference the generated `/images/thumbs/<name>.webp` in the profile or publication data and include it in the commit.
 
 ## GitHub Pages
 

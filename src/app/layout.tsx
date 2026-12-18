@@ -7,8 +7,8 @@ import { Footer } from "@/components/Footer";
 import { home } from "@/resources/content";
 import { baseURL } from "@/resources/site";
 
-const bodyFont = Inter({ subsets: ["latin"], style: ["normal", "italic"], display: "swap", variable: "--font-body" });
-const headingFont = EB_Garamond({ subsets: ["latin"], style: ["normal", "italic"], display: "swap", variable: "--font-heading" });
+const bodyFont = Inter({ subsets: ["latin"], display: "swap", variable: "--font-body" });
+const headingFont = EB_Garamond({ subsets: ["latin"], display: "swap", variable: "--font-heading" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseURL),
@@ -24,8 +24,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${bodyFont.variable} ${headingFont.variable}`}>
       <body>
-        <Script src="https://www.googletagmanager.com/gtag/js?id=G-K1S8C3FX94" strategy="afterInteractive" />
-        <Script id="google-analytics" strategy="afterInteractive">
+        <Script src="https://www.googletagmanager.com/gtag/js?id=G-K1S8C3FX94" strategy="lazyOnload" />
+        <Script id="google-analytics" strategy="lazyOnload">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}

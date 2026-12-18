@@ -1,6 +1,6 @@
 export const person = {
   name: "Hanxu Yan",
-  avatar: "/images/hanxu-photo.jpg",
+  avatar: "/images/thumbs/hanxu-photo.webp",
   email: "hanxuyan888@gmail.com",
 };
 

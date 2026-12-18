@@ -23,12 +23,11 @@ export type Publication = {
 
 type AcademicProfile = {
   affiliation: string;
-  subtitle: string;
   introduction: (string | { text: string; link: string })[][];
   interests: { title: string; description: string }[];
   publications: Publication[];
   education: { institution: string; degree: string; period: string[]; link: string; logo?: string }[];
-  experience: { institution: string; description: string; period: string[]; link?: string; collaborator?: { name: string; link: string }; projects?: string[] }[];
+  experience: { institution: string; description: string; period: string[]; link?: string; logo?: string; collaborator?: { name: string; link: string }; projects?: string[] }[];
   news: { date: string; text: string; link?: string }[];
   awards: string[];
   service: { label: string; text: string }[];
@@ -37,7 +36,6 @@ type AcademicProfile = {
 
 export const academic: AcademicProfile = {
   "affiliation": "Sichuan University",
-  "subtitle": "Research intern at PDAIS",
   "introduction": [
     [
       "I am an undergraduate student majoring in Computer Science and Technology at ",
@@ -117,7 +115,7 @@ export const academic: AcademicProfile = {
       ],
       "year": 2026,
       "venue": "Preprint",
-      "image": "/images/publications/unibays.png",
+      "image": "/images/thumbs/unibays.webp",
       "imageAlt": "UniBays reduces relational candidates, screens them with a reusable semantic index, and optimizes the remaining model calls.",
       "tags": [
         "Selected",
@@ -147,7 +145,7 @@ export const academic: AcademicProfile = {
       ],
       "year": 2026,
       "venue": "Preprint",
-      "image": "/images/publications/resq.png",
+      "image": "/images/thumbs/resq.webp",
       "imageAlt": "ResQ builds query graphs from workload traces and tunes SQL predicates to match per-query performance targets.",
       "tags": [
         "Selected",
@@ -177,7 +175,7 @@ export const academic: AcademicProfile = {
       ],
       "year": 2026,
       "venue": "Tech Report",
-      "image": "/images/publications/jevdb.png",
+      "image": "/images/thumbs/jevdb.webp",
       "imageAlt": "JEVDB architecture: semantic query compilation, candidate pruning, and tiered execution",
       "tags": [
         "Semantic databases",
@@ -210,7 +208,7 @@ export const academic: AcademicProfile = {
       ],
       "year": 2027,
       "venue": "ICLR",
-      "image": "/images/publications/radar.png",
+      "image": "/images/thumbs/radar.webp",
       "imageAlt": "RADAR workflow: source maps, query-aware exploration, and auditable execution",
       "tags": [
         "Selected",
@@ -226,7 +224,7 @@ export const academic: AcademicProfile = {
       "authors": [],
       "year": 2026,
       "venue": "Tech Report",
-      "image": "/images/publications/iquest-coder.png",
+      "image": "/images/thumbs/iquest-coder.webp",
       "imageAlt": "IQuest-Coder-V1 performance across coding and tool-use benchmarks",
       "tags": [
         "Code LLMs"
@@ -237,7 +235,7 @@ export const academic: AcademicProfile = {
     },
     {
       "id": "quite",
-      "image": "/images/publications/quite.png",
+      "image": "/images/thumbs/quite.webp",
       "imageAlt": "QUITE: LLM agents rewriting SQL with database feedback",
       "tags": [
         "Selected",
@@ -303,6 +301,7 @@ export const academic: AcademicProfile = {
   "experience": [
     {
       "institution": "PDAIS Lab, Purdue University",
+      "logo": "/images/purdue.png",
       "description": "Research intern",
       "collaborator": {
         "name": "Prof. Chunwei Liu",
@@ -316,6 +315,7 @@ export const academic: AcademicProfile = {
     },
     {
       "institution": "IDs Lab, Sichuan University",
+      "logo": "/images/scu.png",
       "description": "Research intern",
       "collaborator": {
         "name": "Prof. Mingjie Tang",

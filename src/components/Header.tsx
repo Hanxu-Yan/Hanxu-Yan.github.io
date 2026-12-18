@@ -1,7 +1,5 @@
-"use client";
-
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { Navigation } from "./Navigation";
 import { academic } from "@/resources/academic";
 import { person } from "@/resources/content";
 
@@ -16,35 +14,16 @@ const navigation = [
 ].filter((item) => item.visible);
 
 export function Header() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const toggle = useRef<HTMLButtonElement>(null);
-
-  function navigate(id: string) {
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.getElementById(id)?.scrollIntoView({ behavior: reduceMotion ? "instant" : "smooth", block: "start" });
-    setMenuOpen(false);
-  }
-
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <header className={`header-wrapper ${menuOpen ? "menu-open" : ""}`} onKeyDown={(event) => {
-        if (event.key === "Escape" && menuOpen) {
-          setMenuOpen(false);
-          toggle.current?.focus();
-        }
-      }}>
+      <header className="header-wrapper">
         <div className="header-container">
-          <a className="header-name" href="#about" onClick={() => setMenuOpen(false)}>
-            <Image src="/images/header-panda.png" alt="" width={36} height={36} className="header-logo" />
-            <span className="name-main">{person.name}</span>
+          <a className="header-name" href="#about">
+            <Image src="/images/thumbs/header-panda.webp" alt="" width={36} height={36} loading="eager" />
+            {person.name}
           </a>
-          <button ref={toggle} type="button" className={`hamburger ${menuOpen ? "open" : ""}`} onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="main-navigation">
-            <span className="bar bar1" /><span className="bar bar2" /><span className="bar bar3" />
-          </button>
-          <nav id="main-navigation" className={`header-nav ${menuOpen ? "show" : ""}`} aria-label="Main navigation">
-            {navigation.map((item) => <button key={item.id} type="button" className="nav-item" onClick={() => navigate(item.id)}>{item.label}</button>)}
-          </nav>
+          <Navigation items={navigation} />
         </div>
       </header>
     </>

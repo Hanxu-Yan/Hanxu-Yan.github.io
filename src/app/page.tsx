@@ -9,6 +9,10 @@ import { baseURL } from "@/resources/site";
 
 const socialIcons = { "Google Scholar": FaGoogleScholar, GitHub: FaGithub, LinkedIn: FaLinkedin };
 
+function SchoolLogo({ src }: { src: string }) {
+  return <Image src={src} alt="" width={26} height={26} className="school-logo" />;
+}
+
 export default function Home() {
   return (
     <>
@@ -18,29 +22,21 @@ export default function Home() {
         affiliation: { "@type": "Organization", name: academic.affiliation },
       }).replace(/</g, "\\u003c") }} />
       <section className="about" id="about" aria-labelledby="about-title">
-        <h2 className="card-title" id="about-title">About Me</h2>
-        <div className="about-layout">
-          <div className="about-profile">
-            <Image src={person.avatar} alt="Hanxu Yan" width={1279} height={1740} priority className="profile-pic" />
-            <div className="hero-meta">
-              <h1 className="meta-name">{person.name}</h1>
-              <div className="meta-subtitle">{academic.subtitle}</div>
-              <div className="contact-small">
-                <a href={`mailto:${person.email}`} className="icon-link" aria-label="Email" title="Email"><MdEmail aria-hidden="true" /></a>
-                {social.map((item) => {
-                  const Icon = socialIcons[item.name as keyof typeof socialIcons];
-                  return <a key={item.name} href={item.link} target="_blank" rel="noopener noreferrer" className="icon-link" aria-label={item.name} title={item.name}><Icon aria-hidden="true" /></a>;
-                })}
-              </div>
-            </div>
+        <Image src={person.avatar} alt={person.name} width={456} height={621} preload className="profile-pic" />
+        <div className="hero-meta">
+          <h1 id="about-title">{person.name}</h1>
+          <div className="contact-small">
+            <a href={`mailto:${person.email}`} className="icon-link" aria-label="Email" title="Email"><MdEmail aria-hidden="true" /></a>
+            {social.map((item) => {
+              const Icon = socialIcons[item.name as keyof typeof socialIcons];
+              return <a key={item.name} href={item.link} target="_blank" rel="noopener noreferrer" className="icon-link" aria-label={item.name} title={item.name}><Icon aria-hidden="true" /></a>;
+            })}
           </div>
-          <div className="about-text">
-            <div className="intro-text">
-              {academic.introduction.map((paragraph, index) => <p key={index}>
-                {paragraph.map((part, partIndex) => typeof part === "string" ? part : <a key={partIndex} href={part.link} target="_blank" rel="noopener noreferrer">{part.text}</a>)}
-              </p>)}
-            </div>
-          </div>
+        </div>
+        <div className="intro-text">
+          {academic.introduction.map((paragraph, index) => <p key={index}>
+            {paragraph.map((part, partIndex) => typeof part === "string" ? part : <a key={partIndex} href={part.link} target="_blank" rel="noopener noreferrer">{part.text}</a>)}
+          </p>)}
         </div>
       </section>
 
@@ -59,7 +55,10 @@ export default function Home() {
         <div className="exp-list timeline-list">{academic.experience.map((item, index) => <article className="exp-row" key={index}>
           {item.period.length > 0 && <div className="exp-row-period">{item.period.map((line) => <span key={line}>{line}</span>)}</div>}
           <div className="exp-row-body">
-            <h3 className="exp-row-org">{item.link ? <a href={item.link} target="_blank" rel="noopener noreferrer">{item.institution}</a> : item.institution}</h3>
+            <h3 className="exp-row-org">
+              {item.logo && <SchoolLogo src={item.logo} />}
+              {item.link ? <a href={item.link} target="_blank" rel="noopener noreferrer">{item.institution}</a> : item.institution}
+            </h3>
             <div className="exp-row-role">
               {item.description}{item.collaborator && <>, working with <a href={item.collaborator.link} target="_blank" rel="noopener noreferrer">{item.collaborator.name}</a></>}
             </div>
@@ -75,7 +74,7 @@ export default function Home() {
           <div className="edu-body">
             <h3 className="edu-degree">{item.degree}</h3>
             <div className="edu-university-row">
-              {item.logo && <Image src={item.logo} alt="" width={22} height={22} className="edu-logo" />}
+              {item.logo && <SchoolLogo src={item.logo} />}
               <a className="edu-university-name" href={item.link} target="_blank" rel="noopener noreferrer">{item.institution}</a>
             </div>
           </div>
