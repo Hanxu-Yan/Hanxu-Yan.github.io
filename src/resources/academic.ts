@@ -187,6 +187,7 @@ export const academic: AcademicProfile = {
       ],
       "paper": "https://arxiv.org/abs/2610.02046",
       "pdf": "https://arxiv.org/pdf/2610.02046",
+      "code": "https://github.com/PDAIS/JEVDB",
       "website": "https://jevdb.org/"
     },
     {

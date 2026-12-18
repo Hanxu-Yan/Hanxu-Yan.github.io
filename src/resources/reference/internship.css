@@ -1,12 +1,15 @@
 /* Adapted from Flossiee/Flossiee.github.io, commit ceea158. */
-.timeline-list { margin-top: 1rem; }
+.timeline-list {
+  display: grid;
+  row-gap: 1.5rem;
+  margin-top: 1.25rem;
+}
+
 .edu-row, .exp-row {
   display: grid;
   grid-template-columns: 14rem minmax(0, 1fr);
   align-items: baseline;
   gap: .35rem 2rem;
-  padding-block: 1.15rem;
-  border-top: 1px solid var(--line);
 }
 
 .edu-period, .exp-row-period {
