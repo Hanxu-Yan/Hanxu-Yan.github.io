@@ -2,8 +2,14 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { academic } from "@/resources/academic";
+import { academic, type Publication } from "@/resources/academic";
 import { person } from "@/resources/content";
+
+function VenueTag({ venue, year }: Pick<Publication, "venue" | "year">) {
+  if (venue === "Preprint") return <span className="venue-tag wip">{venue}</span>;
+  if (venue === "Tech Report") return <span className="venue-tag tech-report">{venue}</span>;
+  return <span className="venue-tag conference">{`${venue} ${year}`}</span>;
+}
 
 export function Publications() {
   const [selectedTag, setSelectedTag] = useState("");
@@ -27,7 +33,7 @@ export function Publications() {
               <Image src={paper.image} alt={paper.imageAlt} width={240} height={140} className="publication-image" />
             </a>
             <div className="publication-content">
-              <div className="publication-venue"><span className={`venue-tag ${paper.venue === "Tech Report" ? "tech-report" : "wip"}`}>{paper.venue}</span></div>
+              <div className="publication-venue"><VenueTag venue={paper.venue} year={paper.year} /></div>
               <div className="publication-title-wrapper"><h3 className="publication-title"><a href={paper.paper} target="_blank" rel="noopener noreferrer">{paper.title}</a></h3></div>
               {paper.authors.length > 0 && <p className="publication-authors">
                 {paper.authors.map((author, index) => {

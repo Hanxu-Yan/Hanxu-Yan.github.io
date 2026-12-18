@@ -209,8 +209,8 @@ export const academic: AcademicProfile = {
           "role": "corresponding"
         }
       ],
-      "year": 2026,
-      "venue": "Preprint",
+      "year": 2027,
+      "venue": "ICLR",
       "image": "/images/publications/radar.png",
       "imageAlt": "RADAR workflow: source maps, query-aware exploration, and auditable execution",
       "tags": [
