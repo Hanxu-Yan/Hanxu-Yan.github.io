@@ -176,7 +176,7 @@ export const academic: AcademicProfile = {
         }
       ],
       "year": 2026,
-      "venue": "Preprint",
+      "venue": "Tech Report",
       "image": "/images/publications/jevdb.png",
       "imageAlt": "JEVDB architecture: semantic query compilation, candidate pruning, and tiered execution",
       "tags": [
