@@ -222,7 +222,8 @@ export const academic: AcademicProfile = {
         "Data analysis"
       ],
       "paper": "https://arxiv.org/abs/2609.32528",
-      "pdf": "https://arxiv.org/pdf/2609.32528"
+      "pdf": "https://arxiv.org/pdf/2609.32528",
+      "code": "https://github.com/Hanxu-Yan/RADAR"
     },
     {
       "id": "iquest-coder",
